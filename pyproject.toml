@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-file-text-tools"
+version = "1.0.0"
+description = "MCP server with PDF text extraction, CSV analysis and filtering, and Markdown conversion tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Aryanmouli Cherupalli" },
+]
+keywords = ["mcp", "model-context-protocol", "pdf", "csv", "markdown", "tools"]
+dependencies = [
+    "mcp>=1.20,<2",
+    "pypdf>=5.0",
+    "markdown>=3.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+mcp-file-text-tools = "mcp_file_text_tools.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
